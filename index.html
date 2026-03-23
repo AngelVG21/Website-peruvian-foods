@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Menú Semanal Peruano</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <!-- ══ HEADER ══ -->
+    <header>
+        <p class="eyebrow">Cocina Peruana</p>
+        <h1>Menú <em>Semanal</em></h1>
+        <p class="header-sub">7 días · Platos tradicionales · Ingredientes incluidos</p>
+    </header>
+    <!-- ══ NAVIGATION ══ -->
+    <nav class="main-nav">
+        <button class="nav-btn active" data-view="weekly">
+        <span class="nav-icon">◈</span> Menú Semanal
+        </button>
+        <button class="nav-btn" data-view="catalog">
+        <span class="nav-icon">◉</span> Catálogo de Platos
+    </button>
+    </nav>
+    <!-- ══ WEEKLY VIEW ══ -->
+    <section id="view-weekly" class="view active">
+        <div class="weekly-actions">
+        <button id="btn-random" class="btn-primary">
+        <span class="btn-icon">⟳</span>
+        Generar Menú Aleatorio
+        </button>
+        <p class="weekly-hint">Se asignan 4 platos distintos — cada uno se repite en días consecutivos</p>
+    </div>
+    <div class="tabs-wrapper">
+        <div class="tabs" id="tabs"></div>
+    </div>
+    <div class="container" id="panels"></div>
+    </section>
+    <!-- ══ CATALOG VIEW ══ -->
+    <section id="view-catalog" class="view">
+    <div class="catalog-header">
+        <h2 class="section-title">Catálogo de <em>Platos</em></h2>
+        <div class="search-wrap">
+        <input type="text" id="search-input" class="search-input" placeholder="Buscar plato o ingrediente…" />
+        <span class="search-icon">⌕</span>
+        </div>
+        <div class="filter-tags" id="filter-tags"></div>
+    </div>
+    <div class="catalog-grid" id="catalog-grid"></div>
+    </section>
+    <!-- ══ DISH DETAIL MODAL ══ -->
+    <div id="modal-overlay" class="modal-overlay" onclick="closeModal()">
+    <div class="modal" onclick="event.stopPropagation()">
+        <button class="modal-close" onclick="closeModal()">✕</button>
+        <div id="modal-content"></div>
+    </div>
+    </div>
+    <footer>
+        <p>Gastronomía Peruana &mdash; Patrimonio Cultural de la Humanidad</p>
+    </footer>
+    <script src="app.js"></script>
+</body>
+</html>
